@@ -28,6 +28,14 @@ a:hover {
   color: #b197fc;
 }
 
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #b197fc;
+  outline-offset: 3px;
+}
+
 main {
   flex: 1;
 }
@@ -113,6 +121,14 @@ main {
 
 .pied a:hover {
   color: #b197fc;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #b197fc;
+  outline-offset: 3px;
 }
 
 .fond-halo {
@@ -223,7 +239,8 @@ main {
 }
 
 .bouton:hover {
-  filter: brightness(1.05);
+  color: #0a0a0a;
+  filter: brightness(1.12);
 }
 
 .fin {

@@ -9,7 +9,7 @@
   <body>
     <header class="entete">
       <div class="largeur">
-        <a class="marque" href="index.html">David mbiya</a>
+        <a class="marque" href="index.html">David Mbiya</a>
         <nav class="menu" aria-label="Navigation principale">
           <ul>
             <li><a href="index.html">Accueil</a></li>
@@ -24,7 +24,7 @@
     <main id="contenu-principal">
       <div class="largeur ligne-contact">
         <aside class="coordonnees" aria-labelledby="titre-contact">
-          <h1 id="titre-contact">Contacter moi</h1>
+          <h1 id="titre-contact">Contactez-moi</h1>
           <ul class="liste-contact">
             <li>
               <a href="mailto:mbiyadavid42@gmail.com">mbiyadavid42@gmail.com</a>
@@ -39,7 +39,10 @@
         <section aria-labelledby="titre-formulaire">
           <h2 id="titre-formulaire" class="cache">Formulaire de contact</h2>
           <div class="carte">
-            <form action="#" method="post">
+            <form action="https://formsubmit.co/mbiyadavid42@gmail.com" method="post">
+              <input type="hidden" name="_subject" value="Nouveau message depuis le portfolio" />
+              <input type="hidden" name="_template" value="table" />
+              <input type="text" name="_honey" class="cache" tabindex="-1" autocomplete="off" />
               <fieldset class="aucun-style">
                 <legend class="cache">Vos coordonnées et message</legend>
                 <div class="champ">
@@ -82,15 +85,26 @@
                 </p>
                 <p class="champ">
                   <label for="sujet">Sujet</label>
-                  <input id="sujet" name="sujet" type="text" required />
+                  <input
+                    id="sujet"
+                    name="sujet"
+                    type="text"
+                    placeholder="Objet de votre message"
+                    required
+                  />
                 </p>
                 <p class="champ">
                   <label for="message">Message</label>
-                  <textarea id="message" name="message" required></textarea>
+                  <textarea
+                    id="message"
+                    name="message"
+                    placeholder="Votre message"
+                    required
+                  ></textarea>
                 </p>
                 <div class="envoi">
                   <button class="bouton" type="submit">
-                    Envoyer vos messages
+                    Envoyer le message
                   </button>
                 </div>
               </fieldset>
@@ -104,8 +118,8 @@
       <div class="largeur">
         <p>© 2026 David Mbiya</p>
         <nav aria-label="Réseaux sociaux">
-          <a href="https://www.linkedin.com" rel="noopener noreferrer">LinkedIn</a>
-          <a href="https://github.com" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://github.com/david28804" target="_blank" rel="noopener noreferrer">GitHub</a>
         </nav>
       </div>
     </footer>

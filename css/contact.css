@@ -22,6 +22,14 @@ a:hover {
   color: #b197fc;
 }
 
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #b197fc;
+  outline-offset: 3px;
+}
+
 main {
   flex: 1;
   position: relative;
@@ -131,6 +139,14 @@ img {
 
 .pied a:hover {
   color: #b197fc;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #b197fc;
+  outline-offset: 3px;
 }
 
 .ligne-contact {
@@ -247,7 +263,8 @@ img {
 }
 
 .bouton:hover {
-  filter: brightness(1.05);
+  color: #0a0a0a;
+  filter: brightness(1.12);
 }
 
 .cache {

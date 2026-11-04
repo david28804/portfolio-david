@@ -28,6 +28,14 @@ a:hover {
   color: #b197fc;
 }
 
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #b197fc;
+  outline-offset: 3px;
+}
+
 main {
   flex: 1;
   background: linear-gradient(180deg, #000000, #2e114d 42%, #0a0a0a 78%, #000000);
@@ -116,6 +124,14 @@ main {
   color: #b197fc;
 }
 
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #b197fc;
+  outline-offset: 3px;
+}
+
 .haut-projet {
   padding: 2.5rem 0 1.5rem;
 }
@@ -179,7 +195,8 @@ main {
 }
 
 .bouton:hover {
-  filter: brightness(1.05);
+  color: #0a0a0a;
+  filter: brightness(1.12);
 }
 
 .milieu {
@@ -236,6 +253,18 @@ main {
 
 .violet {
   color: #b197fc;
+}
+
+.cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 @media (max-width: 900px) {

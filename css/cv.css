@@ -28,6 +28,14 @@ a:hover {
   color: #b197fc;
 }
 
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #b197fc;
+  outline-offset: 3px;
+}
+
 main {
   flex: 1;
   position: relative;
@@ -129,12 +137,20 @@ main::before {
   color: #b197fc;
 }
 
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #b197fc;
+  outline-offset: 3px;
+}
+
 .haut-cv {
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
   gap: 2.5rem;
   align-items: center;
-  padding: 2.5rem 1.25rem 2rem;
+  padding: 2.5rem 2rem 2rem;
   max-width: 1120px;
   margin: 0 auto;
   position: relative;
@@ -188,7 +204,8 @@ main::before {
 }
 
 .bouton:hover {
-  filter: brightness(1.05);
+  color: #0a0a0a;
+  filter: brightness(1.12);
 }
 
 .grille {
@@ -379,6 +396,10 @@ main::before {
   .menu a {
     font-size: 0.7rem;
     letter-spacing: 0.06em;
+  }
+
+  .haut-cv {
+    padding: 2rem 1.25rem 1.5rem;
   }
 
   .haut-cv h1 {
