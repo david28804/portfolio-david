@@ -197,14 +197,17 @@ textarea:focus-visible {
 }
 
 .carte {
+  max-width: 720px;
+  margin: 0 auto;
   background: #1a1a1a;
   border-radius: 24px;
-  padding: 2rem;
+  padding: 2rem 2.25rem;
   border: 1px solid #2a2a2a;
 }
 
 .carte .surtitre {
   margin: 0 0 1rem;
+  text-align: center;
   font-size: 0.8rem;
   font-weight: 700;
   color: #b197fc;
@@ -213,13 +216,15 @@ textarea:focus-visible {
 }
 
 .carte .texte {
-  margin: 0 0 1.5rem;
+  margin: 0 0 1rem;
   color: #c8c8c8;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   text-align: center;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  line-height: 1.75;
+  line-height: 1.7;
+}
+
+.carte .centre {
+  margin: 1.5rem 0 0;
 }
 
 .centre {
@@ -287,6 +292,10 @@ textarea:focus-visible {
 
   .nom {
     font-size: 1.65rem;
+  }
+
+  .carte {
+    padding: 1.5rem 1.25rem;
   }
 
   .fin h2 {
