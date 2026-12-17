@@ -256,9 +256,75 @@
     grid-template-columns: 1fr;
   }
 
+  /* En-tête du CV centré, photo au-dessus (comme sur l'accueil) */
   .haut-cv {
+    gap: 2rem;
     padding-left: 1.25rem;
     padding-right: 1.25rem;
+    text-align: center;
+  }
+
+  /* Photo en haut, texte au milieu, bouton « Me contacter » en dernier */
+  .photo {
+    display: contents;
+  }
+
+  .photo::before {
+    display: none;
+  }
+
+  .photo img {
+    order: -1;
+    max-width: 240px;
+    margin: 0 auto;
+  }
+
+  .photo .bouton {
+    order: 1;
+    justify-self: center;
+  }
+
+  .intro {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .grille {
+    gap: 2.75rem;
+  }
+}
+
+@media (max-width: 560px) {
+  /* Date au-dessus du titre pour ne plus l'écraser */
+  .ligne-exp {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+  }
+
+  .ligne-exp span {
+    order: -1;
+  }
+
+  .bloc,
+  .experience {
+    padding: 1.2rem 1.25rem;
+  }
+
+  .experience {
+    margin-left: 1rem;
+  }
+
+  .experience::before {
+    left: -1.05rem;
+  }
+
+  .experience::after {
+    left: calc(-1.05rem + 4px);
+  }
+
+  .photo img {
+    max-width: 200px;
   }
 }
 

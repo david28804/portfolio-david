@@ -143,3 +143,8 @@ fieldset.aucun-style {
     grid-template-columns: 1fr;
   }
 }
+
+.liste-contact li {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
