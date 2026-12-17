@@ -4,6 +4,19 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>CV — David Mbiya</title>
+    <script>
+      (function () {
+        var t;
+        try { t = localStorage.getItem("theme"); } catch (e) {}
+        if (!t) t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
+    <script src="js/theme.js" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" />
+    <link rel="stylesheet" href="css/commun.css" />
     <link rel="stylesheet" href="css/cv.css" />
 </head>
 <body>
@@ -18,6 +31,10 @@
             <li><a href="contact.html">Contact</a></li>
           </ul>
         </nav>
+        <button class="theme-bascule" type="button" aria-label="Changer de thème">
+          <svg class="icone-soleil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icone-lune" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
       </div>
     </header>
 
@@ -111,8 +128,8 @@
               </li>
               <li class="ligne-langue">
                 <span class="nom-langue">Anglais</span>
-                <span class="barres" role="img" aria-label="Niveau 2 sur 5">
-                  <span class="plein"></span><span class="plein"></span
+                <span class="barres" role="img" aria-label="Niveau 1 sur 5">
+                  <span class="plein"></span><span></span
                   ><span></span><span></span><span></span>
                 </span>
               </li>

@@ -4,6 +4,19 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Projets — David Mbiya</title>
+    <script>
+      (function () {
+        var t;
+        try { t = localStorage.getItem("theme"); } catch (e) {}
+        if (!t) t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
+    <script src="js/theme.js" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" />
+    <link rel="stylesheet" href="css/commun.css" />
     <link rel="stylesheet" href="css/projet.css" />
   </head>
   <body>
@@ -18,29 +31,106 @@
             <li><a href="contact.html">Contact</a></li>
           </ul>
         </nav>
+        <button class="theme-bascule" type="button" aria-label="Changer de thème">
+          <svg class="icone-soleil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icone-lune" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
       </div>
     </header>
 
     <main id="contenu-principal">
-      <section class="haut-projet" aria-labelledby="titre-projet">
-        <h1 class="cache">Mes projets</h1>
-        <div class="largeur grille">
-          <figure>
-            <img
-              src="images/projet1.jpg"
-              width="900"
-              height="600"
-              alt="Aperçu de l’interface du tableau de bord urbain"
-            />
-          </figure>
-          <article class="carte" aria-labelledby="titre-projet">
-            <h2 id="titre-projet">Dashboard urbain</h2>
-            
-            <p class="texte">
-              Application orientée données pour suivre des indicateurs clés,
-              faciliter la lecture des tendances et soutenir la prise de
-              décision dans un contexte urbain.
-            </p>
+      <section class="haut-projet" aria-labelledby="titre-page">
+        <div class="largeur">
+          <p class="surtitre">Portfolio</p>
+          <h1 id="titre-page" class="titre-page">Mes <span class="violet">projets</span></h1>
+          <p class="intro-page">
+            Une sélection de projets sur lesquels j’ai travaillé, des sites
+            vitrines aux applications web en temps réel.
+          </p>
+        </div>
+      </section>
+
+      <section class="liste-projets" aria-label="Liste des projets">
+        <div class="largeur">
+          <!-- Projet 01 : Kadea Chat -->
+          <article class="projet grille" aria-labelledby="titre-kadea">
+            <figure>
+              <img
+                src="images/projet-kadea-chat.jpg"
+                width="1327"
+                height="962"
+                loading="lazy"
+                alt="Page d’accueil de Kadea Chat"
+              />
+            </figure>
+            <div class="carte">
+              <p class="surtitre">Projet 01 · Application web</p>
+              <h2 id="titre-kadea">Kadea Chat</h2>
+              <p class="texte">
+                Messagerie pour les étudiants de Kadea Academy : conversations
+                privées et de groupe en temps réel, recherche, présence en
+                ligne, inscription avec confirmation par e-mail et gestion du
+                profil.
+              </p>
+              <ul class="technos" aria-label="Technologies">
+                <li>AdonisJS</li><li>TypeScript</li><li>Edge</li><li>CSS</li>
+              </ul>
+              <div class="liens">
+                <a class="bouton" href="https://kadea-chat-z4nf.onrender.com" target="_blank" rel="noopener noreferrer">Voir le site</a>
+                <a class="bouton secondaire" href="https://github.com/david28804/kadea-chat" target="_blank" rel="noopener noreferrer">Code source</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Projet 02 : B.E.A.U -->
+          <article class="projet grille inverse" aria-labelledby="titre-beau">
+            <figure>
+              <img
+                src="images/projet-beau-site.jpg"
+                width="1440"
+                height="900"
+                loading="lazy"
+                alt="Page d’accueil du site du Bureau d’Études d’Aménagement et d’Urbanisme"
+              />
+            </figure>
+            <div class="carte">
+              <p class="surtitre">Projet 02 · Site institutionnel</p>
+              <h2 id="titre-beau">Site B.E.A.U</h2>
+              <p class="texte">
+                Site du Bureau d’Études d’Aménagement et d’Urbanisme : présentation,
+                services, galerie de réalisations filtrable, partenaires et
+                formulaire de contact. Entièrement responsive, sans framework.
+              </p>
+              <ul class="technos" aria-label="Technologies">
+                <li>HTML</li><li>CSS</li><li>JavaScript</li>
+              </ul>
+              <div class="liens">
+                <a class="bouton" href="https://david28804.github.io/beau-site/" target="_blank" rel="noopener noreferrer">Voir le site</a>
+                <a class="bouton secondaire" href="https://github.com/david28804/beau-site" target="_blank" rel="noopener noreferrer">Code source</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Projet 03 : Dashboard urbain -->
+          <article class="projet grille" aria-labelledby="titre-dashboard">
+            <figure>
+              <img
+                src="images/projet1.jpg"
+                width="900"
+                height="600"
+                loading="lazy"
+                alt="Aperçu de l’interface du tableau de bord urbain"
+              />
+            </figure>
+            <div class="carte">
+              <p class="surtitre">Projet 03 · Données</p>
+              <h2 id="titre-dashboard">Dashboard urbain</h2>
+              <p class="texte">
+                Application orientée données pour suivre des indicateurs clés,
+                faciliter la lecture des tendances et soutenir la prise de
+                décision dans un contexte urbain.
+              </p>
+            </div>
           </article>
         </div>
       </section>

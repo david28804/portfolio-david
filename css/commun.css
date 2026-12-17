@@ -1,0 +1,521 @@
+/* =========================================================
+   Base commune à toutes les pages
+   ========================================================= */
+
+:root {
+  --fond: #07070b;
+  --fond-2: #0e0e15;
+  --surface: rgba(255, 255, 255, 0.035);
+  --surface-forte: rgba(255, 255, 255, 0.06);
+  --bordure: rgba(255, 255, 255, 0.08);
+  --bordure-forte: rgba(177, 151, 252, 0.35);
+  --texte: #f4f3f8;
+  --texte-doux: #a9a7b8;
+  --texte-pale: #6e6c7d;
+  --violet: #b197fc;
+  --violet-fonce: #7c5cf0;
+  --cyan: #67e8f9;
+  --degrade: linear-gradient(120deg, #c4b5fd 0%, #8b5cf6 45%, #67e8f9 100%);
+  --rayon: 20px;
+  --rayon-grand: 28px;
+  --ombre: 0 20px 60px -20px rgba(124, 92, 240, 0.35);
+  --police-titre: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --police: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Couleurs qui changent selon le thème (valeurs du thème sombre) */
+  --violet-texte: #b197fc;
+  --degrade-texte: var(--degrade);
+  --verre: rgba(7, 7, 11, 0.6);
+  --pied-fond: rgba(7, 7, 11, 0.8);
+  --carte-fond: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
+  --champ-fond: rgba(0, 0, 0, 0.35);
+  --ligne-grille: rgba(255, 255, 255, 0.025);
+  --halo-1: rgba(139, 92, 246, 0.18);
+  --halo-2: rgba(103, 232, 249, 0.08);
+  --vide: rgba(255, 255, 255, 0.1);
+  --bordure-photo: rgba(255, 255, 255, 0.15);
+  --voile-image: rgba(7, 7, 11, 0.55);
+  color-scheme: dark;
+}
+
+/* ---------- Thème clair ---------- */
+:root[data-theme="light"] {
+  --fond: #f7f6fb;
+  --fond-2: #ffffff;
+  --surface: rgba(30, 20, 70, 0.035);
+  --surface-forte: rgba(30, 20, 70, 0.07);
+  --bordure: rgba(30, 20, 70, 0.1);
+  --bordure-forte: rgba(109, 74, 216, 0.4);
+  --texte: #17151f;
+  --texte-doux: #514e66;
+  --texte-pale: #7d7a90;
+  --ombre: 0 20px 50px -24px rgba(109, 74, 216, 0.35);
+  --violet-texte: #6d4ad8;
+  --degrade-texte: linear-gradient(120deg, #7c3aed 0%, #6d4ad8 45%, #0891b2 100%);
+  --verre: rgba(247, 246, 251, 0.75);
+  --pied-fond: rgba(255, 255, 255, 0.7);
+  --carte-fond: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.75));
+  --champ-fond: #ffffff;
+  --ligne-grille: rgba(30, 20, 70, 0.045);
+  --halo-1: rgba(139, 92, 246, 0.16);
+  --halo-2: rgba(8, 145, 178, 0.1);
+  --vide: rgba(30, 20, 70, 0.1);
+  --bordure-photo: rgba(30, 20, 70, 0.1);
+  --voile-image: rgba(0, 0, 0, 0);
+  color-scheme: light;
+}
+
+body,
+.entete,
+.pied,
+.carte {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--police);
+  background: var(--fond);
+  color: var(--texte);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Grille de fond discrète + halos de couleur */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(600px circle at 15% 10%, var(--halo-1), transparent 60%),
+    radial-gradient(500px circle at 90% 30%, var(--halo-2), transparent 60%),
+    linear-gradient(var(--ligne-grille) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(90deg, var(--ligne-grille) 1px, transparent 1px) 0 0 / 56px 56px;
+  mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.6) 60%, transparent 100%);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--violet-texte);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: rgba(177, 151, 252, 0.35);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--police-titre);
+  letter-spacing: -0.02em;
+}
+
+main {
+  flex: 1;
+  position: relative;
+}
+
+.largeur {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.violet {
+  background: var(--degrade-texte);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.centre {
+  text-align: center;
+}
+
+.cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- En-tête ---------- */
+
+.entete {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--verre);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border-bottom: 1px solid var(--bordure);
+}
+
+.entete .largeur {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 72px;
+  gap: 1rem;
+}
+
+.marque {
+  font-family: var(--police-titre);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.marque::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--degrade);
+  box-shadow: 0 0 16px rgba(177, 151, 252, 0.8);
+}
+
+.menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0.3rem;
+  display: flex;
+  gap: 0.25rem;
+  background: var(--surface);
+  border: 1px solid var(--bordure);
+  border-radius: 999px;
+}
+
+.menu a {
+  display: block;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--texte-doux);
+  white-space: nowrap;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.menu a:hover {
+  color: var(--texte);
+  background: var(--surface-forte);
+}
+
+.menu a.actif {
+  color: #0b0b10;
+  background: var(--violet);
+}
+
+.menu {
+  margin-left: auto;
+}
+
+/* ---------- Bouton de thème ---------- */
+
+.theme-bascule {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid var(--bordure);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--texte);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.3s ease;
+}
+
+.theme-bascule:hover {
+  border-color: var(--bordure-forte);
+  background: var(--surface-forte);
+  transform: rotate(15deg);
+}
+
+.theme-bascule svg {
+  width: 19px;
+  height: 19px;
+}
+
+/* En thème sombre on propose le soleil, en thème clair la lune */
+.theme-bascule .icone-lune,
+:root[data-theme="light"] .theme-bascule .icone-soleil {
+  display: none;
+}
+
+:root[data-theme="light"] .theme-bascule .icone-lune {
+  display: block;
+}
+
+/* ---------- Boutons ---------- */
+
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.9rem 1.6rem;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.92rem;
+  background: var(--violet);
+  color: #0b0b10;
+  box-shadow: 0 10px 30px -10px rgba(177, 151, 252, 0.7);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.bouton::after {
+  content: "→";
+  transition: transform 0.2s ease;
+}
+
+.bouton:hover {
+  color: #0b0b10;
+  background: #c4b5fd;
+  transform: translateY(-2px);
+  box-shadow: 0 16px 40px -12px rgba(177, 151, 252, 0.85);
+}
+
+.bouton:hover::after {
+  transform: translateX(3px);
+}
+
+.bouton.secondaire {
+  background: var(--surface);
+  color: var(--texte);
+  border: 1px solid var(--bordure);
+  box-shadow: none;
+}
+
+.bouton.secondaire::after {
+  content: none;
+}
+
+.bouton.secondaire:hover {
+  background: var(--surface-forte);
+  border-color: var(--bordure-forte);
+  color: var(--texte);
+}
+
+/* ---------- Cartes ---------- */
+
+.carte {
+  background: var(--carte-fond);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-grand);
+  padding: 2.25rem;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.carte:hover {
+  border-color: var(--bordure-forte);
+  box-shadow: var(--ombre);
+}
+
+/* ---------- Étiquette de section ---------- */
+
+.surtitre {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  font-family: var(--police);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--violet-texte);
+}
+
+/* ---------- Bandeau final ---------- */
+
+.fin {
+  padding: 5rem 0 6rem;
+  text-align: center;
+  position: relative;
+}
+
+.fin::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(700px, 90vw);
+  height: 260px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(139, 92, 246, 0.35), transparent);
+  filter: blur(20px);
+  pointer-events: none;
+}
+
+.fin h2 {
+  position: relative;
+  margin: 0;
+  font-size: clamp(1.8rem, 4.5vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+/* ---------- Pied de page ---------- */
+
+.pied {
+  margin-top: auto;
+  padding: 2rem 0;
+  border-top: 1px solid var(--bordure);
+  background: var(--pied-fond);
+}
+
+.pied .largeur {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.85rem;
+  color: var(--texte-pale);
+}
+
+.pied p {
+  margin: 0;
+}
+
+.pied nav {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.pied nav a {
+  padding: 0.4rem 0.95rem;
+  border: 1px solid var(--bordure);
+  border-radius: 999px;
+  color: var(--texte-doux);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.pied nav a:hover {
+  color: var(--texte);
+  border-color: var(--bordure-forte);
+}
+
+/* ---------- Animation d'apparition ---------- */
+
+@keyframes monter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+main > * {
+  animation: monter 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+main > *:nth-child(2) { animation-delay: 0.1s; }
+main > *:nth-child(3) { animation-delay: 0.2s; }
+main > *:nth-child(4) { animation-delay: 0.3s; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 700px) {
+  .largeur {
+    padding: 0 1.25rem;
+  }
+
+  .entete .largeur {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.6rem;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+
+  /* Ligne 1 : nom + bouton de thème ; ligne 2 : menu */
+  .theme-bascule {
+    order: 2;
+    width: 38px;
+    height: 38px;
+  }
+
+  .menu {
+    order: 3;
+    width: 100%;
+    margin-left: 0;
+    display: flex;
+    justify-content: center;
+    overflow-x: auto;
+  }
+
+  .menu a {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.8rem;
+  }
+
+  .carte {
+    padding: 1.6rem 1.35rem;
+  }
+}
