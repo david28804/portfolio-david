@@ -208,13 +208,16 @@ main {
   gap: 0.6rem;
 }
 
-.marque::before {
-  content: "";
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--degrade);
-  box-shadow: 0 0 16px rgba(177, 151, 252, 0.8);
+.marque img {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px -6px rgba(124, 58, 237, 0.7);
+  transition: transform 0.3s ease;
+}
+
+.marque:hover img {
+  transform: rotate(-6deg) scale(1.05);
 }
 
 .menu ul {
@@ -518,4 +521,9 @@ main > *:nth-child(4) { animation-delay: 0.3s; }
   .carte {
     padding: 1.6rem 1.35rem;
   }
+}
+
+/* Évite qu'un mot très long (email, lien) dépasse de l'écran */
+body {
+  overflow-wrap: break-word;
 }

@@ -164,3 +164,9 @@
     order: 0;
   }
 }
+
+@media (max-width: 480px) {
+  .liens .bouton {
+    flex: 1 1 auto;
+  }
+}
