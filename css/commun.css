@@ -19,8 +19,8 @@
   --rayon: 20px;
   --rayon-grand: 28px;
   --ombre: 0 20px 60px -20px rgba(124, 92, 240, 0.35);
-  --police-titre: "Space Grotesk", "Inter", system-ui, sans-serif;
-  --police: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --police-titre: "Open Sans", system-ui, sans-serif;
+  --police: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   /* Couleurs qui changent selon le thème (valeurs du thème sombre) */
   --violet-texte: #b197fc;
