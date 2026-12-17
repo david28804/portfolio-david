@@ -4,6 +4,19 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>CV — David Mbiya</title>
+    <script>
+      (function () {
+        var t;
+        try { t = localStorage.getItem("theme"); } catch (e) {}
+        if (!t) t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
+    <script src="js/theme.js" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap" />
+    <link rel="stylesheet" href="css/commun.css" />
     <link rel="stylesheet" href="css/cv.css" />
 </head>
 <body>
@@ -18,6 +31,10 @@
             <li><a href="contact.html">Contact</a></li>
           </ul>
         </nav>
+        <button class="theme-bascule" type="button" aria-label="Changer de thème">
+          <svg class="icone-soleil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icone-lune" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
       </div>
     </header>
 
@@ -29,9 +46,10 @@
             <span class="violet majuscules">Vitae</span>
           </h1>
           <p class="intro">
-            Développeur passionné par les interfaces soignées et les produits
-            utiles. J’aime transformer des besoins métiers en expériences web
-            claires et maintenables.
+            Développeur web junior passionné par les technologies du web, motivé
+            à concevoir des applications performantes et à développer
+            continuellement mes compétences techniques au sein d’une équipe
+            dynamique.
           </p>
         </div>
         <div class="photo">
@@ -47,55 +65,96 @@
 
       <div class="largeur grille">
         <div>
-          <section aria-labelledby="titre-formation">
-            <h2 id="titre-formation" class="rubrique">Formation</h2>
-            <article class="bloc">
-              <h3>Kadea Academy</h3>
-              <p>
-                Parcours intensif autour du développement web, de la
-                collaboration en équipe et des bonnes pratiques de conception.
-              </p>
+          <section aria-labelledby="titre-experiences">
+            <h2 id="titre-experiences" class="rubrique">Expérience professionnelle</h2>
+            <article class="experience">
+              <div class="ligne-exp">
+                <strong>CNSS, Kinshasa</strong>
+                <span>Avr. – mai 2024</span>
+              </div>
+              <p class="poste">Stagiaire au Département informatique</p>
+              <ul class="missions">
+                <li>Création d’interfaces dynamiques</li>
+                <li>Intégration des interfaces</li>
+              </ul>
+            </article>
+            <article class="experience">
+              <div class="ligne-exp">
+                <strong>Ministère des Finances, Kinshasa</strong>
+                <span>Avr. – mai 2023</span>
+              </div>
+              <p class="poste">Stagiaire au Département informatique</p>
+              <ul class="missions">
+                <li>Participation à des missions de conception</li>
+              </ul>
             </article>
           </section>
 
-          <section aria-labelledby="titre-experiences">
-            <h2 id="titre-experiences" class="rubrique">Expériences</h2>
+          <section aria-labelledby="titre-formation">
+            <h2 id="titre-formation" class="rubrique">Formation</h2>
             <article class="experience">
               <div class="ligne-exp">
-                <strong>Ministère des Finances</strong>
-                <span>2023 — 2025</span>
+                <strong>Kadea Academy, Kinshasa</strong>
+                <span>Depuis janv. 2026</span>
               </div>
-              <p class="poste">Développeur consultant</p>
-              <p>
-                Participation à des missions de conception et de mise en
-                œuvre d’outils numériques au service des processus internes.
-              </p>
+              <p class="poste">Développeur Web &amp; Web Mobile (Bac+2, Simplon)</p>
             </article>
             <article class="experience">
               <div class="ligne-exp">
-                <strong>Projets web</strong>
-                <span>2022 — 2023</span>
+                <strong>Université Protestante au Congo (UPC)</strong>
+                <span>Oct. 2021 – août 2026</span>
               </div>
-              <p class="poste">Développeur front-end</p>
-              <p>
-                Intégration d’interfaces, optimisation de l’affichage mobile et
-                collaboration étroite avec les parties prenantes métiers.
-              </p>
+              <p class="poste">Licence en Ingénierie logicielle</p>
+            </article>
+            <article class="experience">
+              <div class="ligne-exp">
+                <strong>Groupe scolaire du Mont Amba</strong>
+                <span>2020 – 2021</span>
+              </div>
+              <p class="poste">Diplôme d’État en Biochimie</p>
             </article>
           </section>
         </div>
 
         <div>
           <section aria-labelledby="titre-competences">
-            <h2 id="titre-competences" class="rubrique">Compétences</h2>
-            <ul class="tags">
-              <li><span class="tag fonce">HTML</span></li>
-              <li><span class="tag clair">CSS</span></li>
-              <li><span class="tag fonce">Figma</span></li>
-              <li><span class="tag clair">GitHub</span></li>
-              <li><span class="tag fonce">AdonisJS</span></li>
-              <li><span class="tag clair">Création de vidéos pédagogiques</span></li>
+            <h2 id="titre-competences" class="rubrique">Compétences techniques</h2>
+            <ul class="savoir-faire">
+              <li>Conception de maquettes</li>
+              <li>Développement d’applications web</li>
+              <li>Création de vidéos pédagogiques</li>
             </ul>
+            <div class="groupes-competences">
+              <div class="groupe">
+                <h3>Frontend</h3>
+                <ul class="tags">
+                  <li><span class="tag fonce">HTML</span></li>
+                  <li><span class="tag fonce">CSS</span></li>
+                  <li><span class="tag fonce">Tailwind</span></li>
+                </ul>
+              </div>
+              <div class="groupe">
+                <h3>Backend</h3>
+                <ul class="tags">
+                  <li><span class="tag fonce">JavaScript</span></li>
+                  <li><span class="tag fonce">AdonisJS</span></li>
+                </ul>
+              </div>
+              <div class="groupe">
+                <h3>Design &amp; prototypage</h3>
+                <ul class="tags">
+                  <li><span class="tag">Figma</span></li>
+                  <li><span class="tag">Canva</span></li>
+                </ul>
+              </div>
+              <div class="groupe">
+                <h3>IA &amp; productivité</h3>
+                <ul class="tags">
+                  <li><span class="tag">ChatGPT</span></li>
+                  <li><span class="tag">Claude</span></li>
+                </ul>
+              </div>
+            </div>
           </section>
 
           <section aria-labelledby="titre-langues">
@@ -110,13 +169,6 @@
                 </span>
               </li>
               <li class="ligne-langue">
-                <span class="nom-langue">Anglais</span>
-                <span class="barres" role="img" aria-label="Niveau 2 sur 5">
-                  <span class="plein"></span><span class="plein"></span
-                  ><span></span><span></span><span></span>
-                </span>
-              </li>
-              <li class="ligne-langue">
                 <span class="nom-langue">Lingala</span>
                 <span class="barres" role="img" aria-label="Niveau 5 sur 5">
                   <span class="plein"></span><span class="plein"></span
@@ -124,6 +176,32 @@
                   ><span class="plein"></span>
                 </span>
               </li>
+              <li class="ligne-langue">
+                <span class="nom-langue">Anglais</span>
+                <span class="barres" role="img" aria-label="Niveau 1 sur 5">
+                  <span class="plein"></span><span></span
+                  ><span></span><span></span><span></span>
+                </span>
+              </li>
+            </ul>
+          </section>
+
+          <section aria-labelledby="titre-atouts">
+            <h2 id="titre-atouts" class="rubrique">Atouts</h2>
+            <ul class="tags">
+              <li><span class="tag">Créativité</span></li>
+              <li><span class="tag">Adaptabilité</span></li>
+              <li><span class="tag">Travail en équipe</span></li>
+              <li><span class="tag">Dynamisme</span></li>
+            </ul>
+          </section>
+
+          <section aria-labelledby="titre-interets">
+            <h2 id="titre-interets" class="rubrique">Centres d’intérêt</h2>
+            <ul class="tags">
+              <li><span class="tag">🎸 Guitare</span></li>
+              <li><span class="tag">🎬 Animés et films</span></li>
+              <li><span class="tag">⚽ Football</span></li>
             </ul>
           </section>
         </div>

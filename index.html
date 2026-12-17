@@ -3,8 +3,21 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Portfolio de David Mbiya, développeur web basé à Kinshasa." />
-    <title>David Mbiya — Développeur web</title>
+    <meta name="description" content="Portfolio de David Mbiya, développeur web junior basé à Kinshasa." />
+    <title>David Mbiya — Développeur web junior</title>
+    <script>
+      (function () {
+        var t;
+        try { t = localStorage.getItem("theme"); } catch (e) {}
+        if (!t) t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
+    <script src="js/theme.js" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap" />
+    <link rel="stylesheet" href="css/commun.css" />
     <link rel="stylesheet" href="css/index.css" />
 </head>
 <body>
@@ -19,23 +32,40 @@
             <li><a href="contact.html">Contact</a></li>
           </ul>
         </nav>
+        <button class="theme-bascule" type="button" aria-label="Changer de thème">
+          <svg class="icone-soleil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icone-lune" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
       </div>
     </header>
 
     <main id="contenu-principal">
-      <section class="intro fond-halo" aria-labelledby="titre-accueil">
-        <div class="largeur">
-          <img
-            class="portrait"
-            src="images/david12.jpg"
-            width="440"
-            height="440"
-            alt="Portrait de David Mbiya"
-          />
-          <h1 id="titre-accueil" class="nom">
-            David <span class="violet">Mbiya</span>
-          </h1>
-          <p class="metier">Développeur web</p>
+      <section class="intro" aria-labelledby="titre-accueil">
+        <div class="largeur hero">
+          <div class="hero-texte">
+            <p class="pastille"><span class="point" aria-hidden="true"></span>Basé à Kinshasa, RD Congo</p>
+            <h1 id="titre-accueil" class="nom">
+              David <span class="violet">Mbiya</span>
+            </h1>
+            <p class="metier">Développeur web junior</p>
+            <p class="accroche">
+              Je conçois des applications web modernes, interactives et
+              centrées sur l’utilisateur.
+            </p>
+            <div class="actions">
+              <a class="bouton" href="projet.html">Voir mes projets</a>
+              <a class="bouton secondaire" href="contact.html">Me contacter</a>
+            </div>
+          </div>
+          <div class="hero-photo">
+            <img
+              class="portrait"
+              src="images/david12.jpg"
+              width="440"
+              height="440"
+              alt="Portrait de David Mbiya"
+            />
+          </div>
         </div>
       </section>
 
@@ -44,7 +74,7 @@
           <article class="carte">
             <h2 id="titre-a-propos" class="surtitre">À propos</h2>
             <p class="texte">
-              Je suis David Mbiya, développeur web basé à Kinshasa, passionné
+              Je suis David Mbiya, développeur web junior basé à Kinshasa, passionné
               par les technologies numériques. Je conçois des applications web
               modernes, interactives et centrées sur l’utilisateur.
             </p>
