@@ -54,8 +54,8 @@
   width: 38px;
   height: 38px;
   border-radius: 12px;
-  background: rgba(177, 151, 252, 0.14);
-  color: var(--violet-texte);
+  background: rgba(111, 78, 55, 0.14);
+  color: var(--brun-texte);
   font-size: 1rem;
 }
 
@@ -109,8 +109,8 @@ fieldset.aucun-style {
 .champ input:focus,
 .champ textarea:focus {
   outline: none;
-  border-color: var(--violet);
-  box-shadow: 0 0 0 4px rgba(177, 151, 252, 0.15);
+  border-color: var(--brun);
+  box-shadow: 0 0 0 4px rgba(111, 78, 55, 0.15);
 }
 
 .champ textarea {
@@ -136,7 +136,7 @@ fieldset.aucun-style {
   display: block;
   margin-top: 0.4rem;
   font-size: 0.82rem;
-  color: #f87171;
+  color: #dc2626;
 }
 
 .erreur:empty {
@@ -152,20 +152,20 @@ fieldset.aucun-style {
 }
 
 .statut.succes {
-  color: #34d399;
+  color: #047857;
   border-color: rgba(52, 211, 153, 0.35);
   background: rgba(52, 211, 153, 0.1);
 }
 
 .statut.echec {
-  color: #f87171;
+  color: #dc2626;
   border-color: rgba(248, 113, 113, 0.35);
   background: rgba(248, 113, 113, 0.1);
 }
 
-[data-theme="light"] .statut.succes { color: #047857; }
-[data-theme="light"] .statut.echec,
-[data-theme="light"] .erreur { color: #dc2626; }
+[data-theme="dark"] .statut.succes { color: #6ee7b7; }
+[data-theme="dark"] .statut.echec,
+[data-theme="dark"] .erreur { color: #fca5a5; }
 
 .envoi .bouton:disabled {
   opacity: 0.6;

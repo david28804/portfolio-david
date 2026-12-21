@@ -8,9 +8,8 @@
     <script>
       (function () {
         var t;
-        try { t = localStorage.getItem("theme"); } catch (e) {}
-        if (!t) t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-        document.documentElement.dataset.theme = t;
+        try { t = localStorage.getItem("theme-site"); } catch (e) {}
+        document.documentElement.dataset.theme = t === "dark" ? "dark" : "light";
       })();
     </script>
     <script src="js/theme.js" defer></script>
@@ -32,7 +31,7 @@
             <li><a href="contact.html">Contact</a></li>
           </ul>
         </nav>
-        <button class="theme-bascule" type="button" aria-label="Changer de thème">
+        <button class="theme-bascule" type="button" aria-label="Passer au thème sombre">
           <svg class="icone-soleil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
           <svg class="icone-lune" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
@@ -43,7 +42,7 @@
       <section class="haut-projet" aria-labelledby="titre-page">
         <div class="largeur">
           <p class="surtitre">Portfolio</p>
-          <h1 id="titre-page" class="titre-page">Mes <span class="violet">projets</span></h1>
+          <h1 id="titre-page" class="titre-page">Mes <span class="accent">projets</span></h1>
           <p class="intro-page">
             Une sélection de projets sur lesquels j’ai travaillé, des sites
             vitrines aux applications web en temps réel.
@@ -163,7 +162,7 @@
       <section class="fin" aria-labelledby="titre-vision">
         <div class="largeur">
           <h2 id="titre-vision">
-            Prêt à donner vie à votre <span class="violet">vision&nbsp;?</span>
+            Prêt à donner vie à votre <span class="accent">vision&nbsp;?</span>
           </h2>
         </div>
       </section>

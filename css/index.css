@@ -76,17 +76,6 @@
   justify-self: center;
 }
 
-.hero-photo::before {
-  content: "";
-  position: absolute;
-  inset: -14px;
-  border-radius: 36px;
-  background: var(--degrade);
-  opacity: 0.55;
-  filter: blur(36px);
-  z-index: -1;
-}
-
 .portrait {
   width: 100%;
   max-width: 360px;
