@@ -123,6 +123,55 @@ fieldset.aucun-style {
   color: var(--texte-pale);
 }
 
+.champ [aria-invalid] {
+  border-color: #f87171;
+}
+
+.champ [aria-invalid]:focus {
+  border-color: #f87171;
+  box-shadow: 0 0 0 4px rgba(248, 113, 113, 0.15);
+}
+
+.erreur {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.82rem;
+  color: #f87171;
+}
+
+.erreur:empty {
+  display: none;
+}
+
+.statut {
+  margin: 1.25rem 0 0;
+  padding: 0.9rem 1.1rem;
+  border-radius: 14px;
+  border: 1px solid;
+  font-size: 0.92rem;
+}
+
+.statut.succes {
+  color: #34d399;
+  border-color: rgba(52, 211, 153, 0.35);
+  background: rgba(52, 211, 153, 0.1);
+}
+
+.statut.echec {
+  color: #f87171;
+  border-color: rgba(248, 113, 113, 0.35);
+  background: rgba(248, 113, 113, 0.1);
+}
+
+[data-theme="light"] .statut.succes { color: #047857; }
+[data-theme="light"] .statut.echec,
+[data-theme="light"] .erreur { color: #dc2626; }
+
+.envoi .bouton:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
 .envoi {
   margin-top: 0.5rem;
 }
