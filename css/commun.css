@@ -3,66 +3,57 @@
    ========================================================= */
 
 :root {
-  --fond: #07070b;
-  --fond-2: #0e0e15;
-  --surface: rgba(255, 255, 255, 0.035);
-  --surface-forte: rgba(255, 255, 255, 0.06);
-  --bordure: rgba(255, 255, 255, 0.08);
-  --bordure-forte: rgba(177, 151, 252, 0.35);
-  --texte: #f4f3f8;
-  --texte-doux: #a9a7b8;
-  --texte-pale: #6e6c7d;
-  --violet: #b197fc;
-  --violet-fonce: #7c5cf0;
-  --cyan: #67e8f9;
-  --degrade: linear-gradient(120deg, #c4b5fd 0%, #8b5cf6 45%, #67e8f9 100%);
+  --fond: #f3ead8;
+  --fond-2: #f8f2e6;
+  --surface: rgba(80, 55, 20, 0.04);
+  --surface-forte: rgba(80, 55, 20, 0.07);
+  --bordure: rgba(80, 55, 20, 0.12);
+  --bordure-forte: rgba(111, 78, 55, 0.4);
+  --texte: #3b2a1a;
+  --texte-doux: #6b5440;
+  --texte-pale: #9a8470;
+  --brun: #6f4e37;
+  --brun-fonce: #4e3524;
   --rayon: 20px;
   --rayon-grand: 28px;
-  --ombre: 0 20px 60px -20px rgba(124, 92, 240, 0.35);
+  --ombre: 0 20px 50px -24px rgba(78, 53, 36, 0.3);
   --police-titre: "Open Sans", system-ui, sans-serif;
   --police: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
-  /* Couleurs qui changent selon le thème (valeurs du thème sombre) */
-  --violet-texte: #b197fc;
-  --degrade-texte: var(--degrade);
-  --verre: rgba(7, 7, 11, 0.6);
-  --pied-fond: rgba(7, 7, 11, 0.8);
-  --carte-fond: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
-  --champ-fond: rgba(0, 0, 0, 0.35);
-  --ligne-grille: rgba(255, 255, 255, 0.025);
-  --halo-1: rgba(139, 92, 246, 0.18);
-  --halo-2: rgba(103, 232, 249, 0.08);
-  --vide: rgba(255, 255, 255, 0.1);
-  --bordure-photo: rgba(255, 255, 255, 0.15);
-  --voile-image: rgba(7, 7, 11, 0.55);
-  color-scheme: dark;
+  --brun-texte: #7a5230;
+  --sur-brun: #f8f2e6;
+  --verre: #f3ead8;
+  --pied-fond: #efe5d0;
+  --carte-fond: #f8f2e6;
+  --champ-fond: #fbf7ee;
+  --vide: rgba(80, 55, 20, 0.1);
+  --bordure-photo: rgba(80, 55, 20, 0.12);
+  color-scheme: light;
 }
 
-/* ---------- Thème clair ---------- */
-:root[data-theme="light"] {
-  --fond: #f7f6fb;
-  --fond-2: #ffffff;
-  --surface: rgba(30, 20, 70, 0.035);
-  --surface-forte: rgba(30, 20, 70, 0.07);
-  --bordure: rgba(30, 20, 70, 0.1);
-  --bordure-forte: rgba(109, 74, 216, 0.4);
-  --texte: #17151f;
-  --texte-doux: #514e66;
-  --texte-pale: #7d7a90;
-  --ombre: 0 20px 50px -24px rgba(109, 74, 216, 0.35);
-  --violet-texte: #6d4ad8;
-  --degrade-texte: linear-gradient(120deg, #7c3aed 0%, #6d4ad8 45%, #0891b2 100%);
-  --verre: rgba(247, 246, 251, 0.75);
-  --pied-fond: rgba(255, 255, 255, 0.7);
-  --carte-fond: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.75));
-  --champ-fond: #ffffff;
-  --ligne-grille: rgba(30, 20, 70, 0.045);
-  --halo-1: rgba(139, 92, 246, 0.16);
-  --halo-2: rgba(8, 145, 178, 0.1);
-  --vide: rgba(30, 20, 70, 0.1);
-  --bordure-photo: rgba(30, 20, 70, 0.1);
-  --voile-image: rgba(0, 0, 0, 0);
-  color-scheme: light;
+/* ---------- Thème sombre (marron) ---------- */
+:root[data-theme="dark"] {
+  --fond: #1e150f;
+  --fond-2: #281c14;
+  --surface: rgba(243, 234, 216, 0.04);
+  --surface-forte: rgba(243, 234, 216, 0.08);
+  --bordure: rgba(243, 234, 216, 0.1);
+  --bordure-forte: rgba(200, 162, 122, 0.45);
+  --texte: #f3ead8;
+  --texte-doux: #cdbda3;
+  --texte-pale: #9a8470;
+  --brun: #c8a27a;
+  --brun-fonce: #dcbb94;
+  --ombre: 0 20px 50px -24px rgba(0, 0, 0, 0.6);
+  --brun-texte: #d9b48a;
+  --sur-brun: #1e150f;
+  --verre: #1e150f;
+  --pied-fond: #181009;
+  --carte-fond: #281c14;
+  --champ-fond: #170f0a;
+  --vide: rgba(243, 234, 216, 0.1);
+  --bordure-photo: rgba(243, 234, 216, 0.15);
+  color-scheme: dark;
 }
 
 body,
@@ -94,21 +85,6 @@ body {
   overflow-x: hidden;
 }
 
-/* Grille de fond discrète + halos de couleur */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(600px circle at 15% 10%, var(--halo-1), transparent 60%),
-    radial-gradient(500px circle at 90% 30%, var(--halo-2), transparent 60%),
-    linear-gradient(var(--ligne-grille) 1px, transparent 1px) 0 0 / 56px 56px,
-    linear-gradient(90deg, var(--ligne-grille) 1px, transparent 1px) 0 0 / 56px 56px;
-  mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.6) 60%, transparent 100%);
-}
-
 img {
   max-width: 100%;
   height: auto;
@@ -122,19 +98,19 @@ a {
 }
 
 a:hover {
-  color: var(--violet-texte);
+  color: var(--brun-texte);
 }
 
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid var(--violet);
+  outline: 2px solid var(--brun);
   outline-offset: 3px;
 }
 
 ::selection {
-  background: rgba(177, 151, 252, 0.35);
+  background: rgba(111, 78, 55, 0.35);
 }
 
 h1,
@@ -155,11 +131,8 @@ main {
   padding: 0 2rem;
 }
 
-.violet {
-  background: var(--degrade-texte);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+.accent {
+  color: var(--brun-texte);
 }
 
 .centre {
@@ -185,8 +158,6 @@ main {
   top: 0;
   z-index: 50;
   background: var(--verre);
-  backdrop-filter: blur(16px) saturate(160%);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
   border-bottom: 1px solid var(--bordure);
 }
 
@@ -212,7 +183,7 @@ main {
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  box-shadow: 0 6px 20px -6px rgba(124, 58, 237, 0.7);
+  box-shadow: 0 6px 20px -6px rgba(78, 53, 36, 0.45);
   transition: transform 0.3s ease;
 }
 
@@ -248,8 +219,8 @@ main {
 }
 
 .menu a.actif {
-  color: #0b0b10;
-  background: var(--violet);
+  color: var(--sur-brun);
+  background: var(--brun);
 }
 
 .menu {
@@ -284,13 +255,13 @@ main {
   height: 19px;
 }
 
-/* En thème sombre on propose le soleil, en thème clair la lune */
-.theme-bascule .icone-lune,
-:root[data-theme="light"] .theme-bascule .icone-soleil {
+/* En thème clair on propose la lune, en thème sombre le soleil */
+.theme-bascule .icone-soleil,
+:root[data-theme="dark"] .theme-bascule .icone-lune {
   display: none;
 }
 
-:root[data-theme="light"] .theme-bascule .icone-lune {
+:root[data-theme="dark"] .theme-bascule .icone-soleil {
   display: block;
 }
 
@@ -308,9 +279,9 @@ main {
   font-family: inherit;
   font-weight: 600;
   font-size: 0.92rem;
-  background: var(--violet);
-  color: #0b0b10;
-  box-shadow: 0 10px 30px -10px rgba(177, 151, 252, 0.7);
+  background: var(--brun);
+  color: var(--sur-brun);
+  box-shadow: 0 10px 30px -10px rgba(111, 78, 55, 0.7);
   transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
@@ -320,10 +291,10 @@ main {
 }
 
 .bouton:hover {
-  color: #0b0b10;
-  background: #c4b5fd;
+  color: var(--sur-brun);
+  background: var(--brun-fonce);
   transform: translateY(-2px);
-  box-shadow: 0 16px 40px -12px rgba(177, 151, 252, 0.85);
+  box-shadow: 0 16px 40px -12px rgba(111, 78, 55, 0.85);
 }
 
 .bouton:hover::after {
@@ -354,8 +325,6 @@ main {
   border: 1px solid var(--bordure);
   border-radius: var(--rayon-grand);
   padding: 2.25rem;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -376,7 +345,7 @@ main {
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--violet-texte);
+  color: var(--brun-texte);
 }
 
 /* ---------- Bandeau final ---------- */
@@ -385,19 +354,6 @@ main {
   padding: 5rem 0 6rem;
   text-align: center;
   position: relative;
-}
-
-.fin::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: min(700px, 90vw);
-  height: 260px;
-  transform: translate(-50%, -50%);
-  background: radial-gradient(closest-side, rgba(139, 92, 246, 0.35), transparent);
-  filter: blur(20px);
-  pointer-events: none;
 }
 
 .fin h2 {

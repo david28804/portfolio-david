@@ -54,8 +54,8 @@
   width: 38px;
   height: 38px;
   border-radius: 12px;
-  background: rgba(177, 151, 252, 0.14);
-  color: var(--violet-texte);
+  background: rgba(111, 78, 55, 0.14);
+  color: var(--brun-texte);
   font-size: 1rem;
 }
 
@@ -109,8 +109,8 @@ fieldset.aucun-style {
 .champ input:focus,
 .champ textarea:focus {
   outline: none;
-  border-color: var(--violet);
-  box-shadow: 0 0 0 4px rgba(177, 151, 252, 0.15);
+  border-color: var(--brun);
+  box-shadow: 0 0 0 4px rgba(111, 78, 55, 0.15);
 }
 
 .champ textarea {
@@ -121,6 +121,55 @@ fieldset.aucun-style {
 .champ input::placeholder,
 .champ textarea::placeholder {
   color: var(--texte-pale);
+}
+
+.champ [aria-invalid] {
+  border-color: #f87171;
+}
+
+.champ [aria-invalid]:focus {
+  border-color: #f87171;
+  box-shadow: 0 0 0 4px rgba(248, 113, 113, 0.15);
+}
+
+.erreur {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.82rem;
+  color: #dc2626;
+}
+
+.erreur:empty {
+  display: none;
+}
+
+.statut {
+  margin: 1.25rem 0 0;
+  padding: 0.9rem 1.1rem;
+  border-radius: 14px;
+  border: 1px solid;
+  font-size: 0.92rem;
+}
+
+.statut.succes {
+  color: #047857;
+  border-color: rgba(52, 211, 153, 0.35);
+  background: rgba(52, 211, 153, 0.1);
+}
+
+.statut.echec {
+  color: #dc2626;
+  border-color: rgba(248, 113, 113, 0.35);
+  background: rgba(248, 113, 113, 0.1);
+}
+
+[data-theme="dark"] .statut.succes { color: #6ee7b7; }
+[data-theme="dark"] .statut.echec,
+[data-theme="dark"] .erreur { color: #fca5a5; }
+
+.envoi .bouton:disabled {
+  opacity: 0.6;
+  cursor: wait;
 }
 
 .envoi {

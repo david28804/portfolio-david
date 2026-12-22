@@ -56,7 +56,7 @@
   padding: 0.3rem 0.8rem;
   border-radius: 999px;
   border: 1px solid var(--bordure-forte);
-  background: rgba(177, 151, 252, 0.08);
+  background: rgba(111, 78, 55, 0.08);
   font-size: 0.8rem;
   font-weight: 500;
 }
@@ -81,14 +81,6 @@
   border: 1px solid var(--bordure);
   position: relative;
   box-shadow: var(--ombre);
-}
-
-.grille figure::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 55%, var(--voile-image));
-  pointer-events: none;
 }
 
 .grille img {
@@ -128,7 +120,7 @@
 .encadre {
   max-width: 860px;
   margin: 0 auto;
-  border-left: 3px solid var(--violet);
+  border-left: 3px solid var(--brun);
   border-radius: var(--rayon);
 }
 
