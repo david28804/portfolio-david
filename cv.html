@@ -46,11 +46,17 @@
             <span class="accent majuscules">Vitae</span>
           </h1>
           <p class="intro">
-            Développeur web junior passionné par les technologies du web, motivé
+            Développeur web passionné par les technologies du web, motivé
             à concevoir des applications performantes et à développer
             continuellement mes compétences techniques au sein d’une équipe
             dynamique.
           </p>
+          <ul class="coordonnees" aria-label="Coordonnées">
+            <li>Kinshasa, RD Congo</li>
+            <li><a href="mailto:mbiyadavid42@gmail.com">mbiyadavid42@gmail.com</a></li>
+            <li><a href="tel:+243841045927">+243 841 045 927</a></li>
+            <li><a href="https://github.com/david28804" target="_blank" rel="noopener noreferrer">github.com/david28804</a></li>
+          </ul>
         </div>
         <div class="photo">
           <img
@@ -59,7 +65,10 @@
             height="850"
             alt="Portrait de David Mbiya"
           />
-          <a class="bouton" href="contact.html">Me contacter</a>
+          <div class="actions-cv">
+            <a class="bouton" href="contact.html">Me contacter</a>
+            <button class="bouton secondaire bouton-pdf" type="button">Télécharger en PDF</button>
+          </div>
         </div>
       </section>
 
@@ -88,6 +97,29 @@
                 <li>Participation à des missions de conception</li>
               </ul>
             </article>
+          </section>
+
+          <section aria-labelledby="titre-projets">
+            <h2 id="titre-projets" class="rubrique">Projets</h2>
+            <article class="bloc projet-cv">
+              <h3><a href="https://kadea-chat-z4nf.onrender.com" target="_blank" rel="noopener noreferrer">Kadea Chat</a></h3>
+              <p>
+                Messagerie en temps réel pour les étudiants de Kadea Academy :
+                conversations privées et de groupe, présence en ligne,
+                inscription avec confirmation par e-mail.
+              </p>
+              <p class="technos-cv">AdonisJS · TypeScript · Edge · CSS</p>
+            </article>
+            <article class="bloc projet-cv">
+              <h3><a href="https://david28804.github.io/beau-site/" target="_blank" rel="noopener noreferrer">Site B.E.A.U</a></h3>
+              <p>
+                Site institutionnel d’un bureau d’études d’urbanisme : services,
+                galerie de réalisations filtrable et formulaire de contact,
+                entièrement responsive et sans framework.
+              </p>
+              <p class="technos-cv">HTML · CSS · JavaScript</p>
+            </article>
+            <a class="lien-projets" href="projet.html">Voir tous les projets →</a>
           </section>
 
           <section aria-labelledby="titre-formation">
@@ -122,7 +154,6 @@
             <ul class="savoir-faire">
               <li>Conception de maquettes</li>
               <li>Développement d’applications web</li>
-              <li>Création de vidéos pédagogiques</li>
             </ul>
             <div class="groupes-competences">
               <div class="groupe">
@@ -161,24 +192,24 @@
             <h2 id="titre-langues" class="rubrique">Langues</h2>
             <ul class="langues">
               <li class="ligne-langue">
-                <span class="nom-langue">Français</span>
-                <span class="barres" role="img" aria-label="Niveau 5 sur 5">
+                <span class="nom-langue">Français <span class="niveau">Courant</span></span>
+                <span class="barres" aria-hidden="true">
                   <span class="plein"></span><span class="plein"></span
                   ><span class="plein"></span><span class="plein"></span
                   ><span class="plein"></span>
                 </span>
               </li>
               <li class="ligne-langue">
-                <span class="nom-langue">Lingala</span>
-                <span class="barres" role="img" aria-label="Niveau 5 sur 5">
+                <span class="nom-langue">Lingala <span class="niveau">Langue maternelle</span></span>
+                <span class="barres" aria-hidden="true">
                   <span class="plein"></span><span class="plein"></span
                   ><span class="plein"></span><span class="plein"></span
                   ><span class="plein"></span>
                 </span>
               </li>
               <li class="ligne-langue">
-                <span class="nom-langue">Anglais</span>
-                <span class="barres" role="img" aria-label="Niveau 1 sur 5">
+                <span class="nom-langue">Anglais <span class="niveau">Technique — lecture de documentation</span></span>
+                <span class="barres" aria-hidden="true">
                   <span class="plein"></span><span></span
                   ><span></span><span></span><span></span>
                 </span>
@@ -193,6 +224,7 @@
               <li><span class="tag">Adaptabilité</span></li>
               <li><span class="tag">Travail en équipe</span></li>
               <li><span class="tag">Dynamisme</span></li>
+              <li><span class="tag">Pédagogie (vidéos pédagogiques)</span></li>
             </ul>
           </section>
 
@@ -218,5 +250,12 @@
       </div>
     </footer>
 
+    <script>
+      // « Télécharger en PDF » : ouvre la boîte d'impression du navigateur
+      // (choisir « Enregistrer au format PDF »), mise en page via @media print.
+      document.querySelector(".bouton-pdf").addEventListener("click", function () {
+        window.print();
+      });
+    </script>
 </body>
 </html>

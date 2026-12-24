@@ -269,9 +269,13 @@
     margin: 0 auto;
   }
 
-  .photo .bouton {
+  .photo .actions-cv {
     order: 1;
-    justify-self: center;
+    justify-content: center;
+  }
+
+  .coordonnees {
+    justify-content: center;
   }
 
   .intro {
@@ -394,5 +398,202 @@
 @media (max-width: 500px) {
   .groupes-competences {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Coordonnées sous l'intro */
+.coordonnees {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.92rem;
+  color: var(--texte-doux);
+}
+
+.coordonnees a {
+  color: var(--brun-texte);
+}
+
+/* Boutons sous la photo */
+.actions-cv {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+/* Projets */
+.projet-cv {
+  margin-bottom: 1rem;
+}
+
+.projet-cv h3 a {
+  color: inherit;
+}
+
+.projet-cv h3 a:hover {
+  color: var(--brun-texte);
+}
+
+.projet-cv .technos-cv {
+  margin-top: 0.6rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--brun-texte);
+}
+
+.lien-projets {
+  display: inline-block;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--brun-texte);
+}
+
+/* Niveau de langue écrit */
+.nom-langue {
+  display: flex;
+  flex-direction: column;
+}
+
+.niveau {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--texte-doux);
+}
+
+/* ---------- Impression / export PDF ---------- */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  :root,
+  :root[data-theme="dark"] {
+    --fond: #fff;
+    --fond-2: #fff;
+    --surface: #fff;
+    --surface-forte: #f1ece3;
+    --bordure: #ddd3c4;
+    --bordure-forte: #c9b9a3;
+    --texte: #222;
+    --texte-doux: #444;
+    --brun: #6f4e37;
+    --brun-fonce: #4e3524;
+    --brun-texte: #6f4e37;
+    --vide: #e6dfd3;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  html {
+    font-size: 10px;
+  }
+
+  body {
+    background: #fff;
+    color: var(--texte);
+  }
+
+  .entete,
+  .pied,
+  .actions-cv,
+  .lien-projets {
+    display: none !important;
+  }
+
+  .haut-cv {
+    grid-template-columns: 1fr auto;
+    gap: 1.5rem;
+    padding: 0 0 1rem;
+    text-align: left;
+  }
+
+  .haut-cv h1 {
+    font-size: 26pt;
+  }
+
+  .intro {
+    margin-top: 0.75rem;
+    max-width: none;
+    font-size: 1.2rem;
+  }
+
+  .coordonnees {
+    justify-content: flex-start;
+    margin-top: 0.75rem;
+    font-size: 1.1rem;
+  }
+
+  .photo {
+    display: block;
+  }
+
+  .photo img {
+    max-width: 110px;
+    border-radius: 12px;
+  }
+
+  .largeur.grille {
+    max-width: none;
+    padding: 0;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .grille section + section {
+    margin-top: 1.25rem;
+  }
+
+  .bloc,
+  .experience {
+    padding: 0.7rem 0.9rem;
+    transition: none;
+    transform: none !important;
+    break-inside: avoid;
+  }
+
+  .experience,
+  .projet-cv {
+    margin-bottom: 0.6rem;
+  }
+
+  .experience::before {
+    box-shadow: none;
+  }
+
+  .experience::after {
+    bottom: -1rem;
+  }
+
+  .ligne-exp {
+    flex-direction: row;
+  }
+
+  .ligne-exp span {
+    order: 0;
+  }
+
+  .ligne-langue {
+    padding: 0.45rem 0.8rem;
+  }
+
+  .tag {
+    padding: 0.25rem 0.6rem;
+    font-size: 1rem;
+  }
+
+  .groupes-competences {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  a {
+    text-decoration: none;
   }
 }
